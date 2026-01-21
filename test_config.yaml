@@ -1,0 +1,68 @@
+version: "1.0"
+
+server:
+  name: "testServer"
+  version: "1.0.0"
+  title: "Test Server"
+  instructions: "This is a test server for mcpGraph"
+
+tools:
+  - name: "simple_echo"
+    description: "Echoes the input message"
+    inputSchema:
+      type: "object"
+      properties:
+        message:
+          type: "string"
+          description: "The message to echo"
+      required:
+        - message
+    outputSchema:
+      type: "object"
+      properties:
+        echoed:
+          type: "string"
+          description: "The echoed message"
+    nodes:
+      - id: "entry"
+        type: "entry"
+        next: "transform_node"
+      - id: "transform_node"
+        type: "transform"
+        transform:
+          expr: '{ "echoed": $.entry.message }'
+        next: "exit"
+      - id: "exit"
+        type: "exit"
+
+  - name: "add_numbers"
+    description: "Adds two numbers together"
+    inputSchema:
+      type: "object"
+      properties:
+        a:
+          type: "number"
+          description: "First number"
+        b:
+          type: "number"
+          description: "Second number"
+      required:
+        - a
+        - b
+    outputSchema:
+      type: "object"
+      properties:
+        sum:
+          type: "number"
+          description: "The sum of a and b"
+    nodes:
+      - id: "entry"
+        type: "entry"
+        next: "transform_node"
+      - id: "transform_node"
+        type: "transform"
+        transform:
+          expr: '{ "sum": $.entry.a + $.entry.b }'
+        next: "exit"
+      - id: "exit"
+        type: "exit"
